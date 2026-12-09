@@ -6,6 +6,9 @@ return {
     { "<leader>ps", function() require("telescope.builtin").live_grep() end, desc = "Live grep" },
     { "<leader>vh", function() require("telescope.builtin").help_tags() end, desc = "Help tags" },
     { "<leader>sb", function() require("telescope.builtin").git_branches() end, desc = "Git branches" },
+    { "<leader>gd", function() require("telescope.builtin").git_status() end, desc = "Git changed files (diff preview)" },
+    { "<leader>gc", function() require("telescope.builtin").git_commits() end, desc = "Git commits (diff preview)" },
+    { "<leader>gb", function() require("telescope.builtin").git_bcommits() end, desc = "Git commits for current file" },
     { "<leader>pws", function()
       local word = vim.fn.expand("<cword>")
       require("telescope.builtin").grep_string({ search = word })
