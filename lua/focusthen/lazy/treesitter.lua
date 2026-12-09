@@ -19,6 +19,7 @@ local ensure_installed = {
 	"tsx",
 	"typescript",
 	"vimdoc",
+	"vue",
 	"zig",
 }
 

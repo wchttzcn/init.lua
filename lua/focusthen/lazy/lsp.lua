@@ -24,6 +24,17 @@ return {
     })
     require("fidget").setup({})
 
+    -- Ships inside mason's `vue-language-server` package.
+    local vue_typescript_plugin = vim.fs.joinpath(
+      vim.fn.stdpath("data"),
+      "mason",
+      "packages",
+      "vue-language-server",
+      "node_modules",
+      "@vue",
+      "typescript-plugin"
+    )
+
     local servers = {
       lua_ls = {},
       omnisharp = {
@@ -58,7 +69,36 @@ return {
       },
       jsonls = {},
       html = {},
-      rust_analyzer = {}
+      rust_analyzer = {},
+      -- `vue_ls` (Volar 3) only handles the template/style blocks; the script block
+      -- is served by vtsls through `@vue/typescript-plugin`. Without a vtsls/ts_ls
+      -- client attached, vue_ls errors with "Could not find `ts_ls`, `vtsls`, ...".
+      vtsls = {
+        filetypes = {
+          "javascript",
+          "javascriptreact",
+          "javascript.jsx",
+          "typescript",
+          "typescriptreact",
+          "typescript.tsx",
+          "vue",
+        },
+        settings = {
+          vtsls = {
+            tsserver = {
+              globalPlugins = {
+                {
+                  name = "@vue/typescript-plugin",
+                  location = vue_typescript_plugin,
+                  languages = { "vue" },
+                  configNamespace = "typescript",
+                },
+              },
+            },
+          },
+        },
+      },
+      vue_ls = {},
     }
 
     local ensure_installed = {}
