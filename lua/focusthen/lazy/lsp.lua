@@ -37,25 +37,25 @@ return {
 
     local servers = {
       lua_ls = {},
-      omnisharp = {
-        settings = {
-          FormattingOptions = {
-            EnableEditorConfigSupport = true,
-            OrganizeImports = true,
-          },
-          MsBuild = {
-            LoadProjectsOnDemand = true,
-          },
-          RoslynExtensionsOptions = {
-            EnableAnalyzersSupport = true,
-            EnableImportCompletion = true,
-            AnalyzeOpenDocumentsOnly = true,
-          },
-          Sdk = {
-            IncludePrereleases = true,
-          },
-        },
-      },
+      -- omnisharp = {
+      --   settings = {
+      --     FormattingOptions = {
+      --       EnableEditorConfigSupport = true,
+      --       OrganizeImports = true,
+      --     },
+      --     MsBuild = {
+      --       LoadProjectsOnDemand = true,
+      --     },
+      --     RoslynExtensionsOptions = {
+      --       EnableAnalyzersSupport = true,
+      --       EnableImportCompletion = true,
+      --       AnalyzeOpenDocumentsOnly = true,
+      --     },
+      --     Sdk = {
+      --       IncludePrereleases = true,
+      --     },
+      --   },
+      -- },
       ols = {
         cmd = { "ols" },
         filetypes = { "odin" },
