@@ -33,6 +33,29 @@ return {
       pos.col = math.max(0, math.min(anchor.screen_col + col_offset, cols - width - border))
       return pos
     end
-    require("focal").setup(opts)
+
+    -- Opening the float ends Visual mode, so selecting several files in oil was
+    -- impossible. No previews while selecting; they come back afterwards.
+    local focal = require("focal")
+    local oil = require("focal.sources.oil")
+    focal.register_source({
+      filetype = oil.filetype,
+      get_path = function()
+        if not vim.fn.mode():match("^[vV\22]") then
+          return oil.get_path()
+        end
+      end,
+    })
+    vim.api.nvim_create_autocmd("ModeChanged", {
+      group = vim.api.nvim_create_augroup("FocalVisual", { clear = true }),
+      pattern = "*:[vV\22]*",
+      callback = function()
+        if vim.bo.filetype == oil.filetype then
+          focal.hide()
+        end
+      end,
+    })
+
+    focal.setup(opts)
   end,
 }
